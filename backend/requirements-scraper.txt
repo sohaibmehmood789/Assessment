@@ -1,0 +1,4 @@
+# Live browser collectors (optional - mock mode doesn't need this)
+-r requirements.txt
+playwright==1.49.1
+# then: python -m playwright install chromium

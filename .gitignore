@@ -1,0 +1,25 @@
+# secrets
+.env
+.env.*
+!.env.example
+Supabase.txt
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.db
+
+# node
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# os / editors
+.DS_Store
+.vscode/
+.idea/
