@@ -1,0 +1,34 @@
+# Scheduled price refresh, an alternative to running the APScheduler worker 24/7.
+# Requires repository secret DATABASE_URL (the Supabase connection string) and
+# repository variable ENABLE_PRICE_REFRESH=true (so forks don't run it by accident).
+name: Price refresh
+
+on:
+  schedule:
+    - cron: "*/30 * * * *" # every 30 minutes (UTC)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "mock or live"
+        default: mock
+
+jobs:
+  refresh:
+    if: vars.ENABLE_PRICE_REFRESH == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      SCRAPER_MODE: ${{ inputs.mode || 'mock' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-scraper.txt
+      - run: python -m playwright install --with-deps chromium
+        if: env.SCRAPER_MODE == 'live'
+      - run: python -m scraper.scheduler --once
