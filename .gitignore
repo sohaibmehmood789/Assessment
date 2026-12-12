@@ -23,3 +23,6 @@ next-env.d.ts
 .DS_Store
 .vscode/
 .idea/
+
+# Local credentials
+Git.txt
