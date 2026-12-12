@@ -26,3 +26,5 @@ next-env.d.ts
 
 # Local credentials
 Git.txt
+.vercel-cli/
+.vercel/
