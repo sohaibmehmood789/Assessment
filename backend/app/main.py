@@ -27,6 +27,12 @@ async def lifespan(_: FastAPI):
     # For the assessment we create tables on boot. In production use migrations
     # (Alembic or `supabase db push` with supabase/schema.sql).
     Base.metadata.create_all(engine)
+    if not settings.is_sqlite:
+        # Supabase exposes `public` through its REST API with the publishable key. Keep RLS on
+        # (with no policies) so only this backend, connecting as the owner, can touch the data.
+        with engine.begin() as conn:
+            for table in Base.metadata.sorted_tables:
+                conn.exec_driver_sql(f'ALTER TABLE public."{table.name}" ENABLE ROW LEVEL SECURITY')
     if settings.auto_seed:
         from .seed import seed
 
