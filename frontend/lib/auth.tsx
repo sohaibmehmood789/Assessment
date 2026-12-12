@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { api, tokenStore } from "./api";
+import { api, ApiError, tokenStore } from "./api";
 import type { User } from "./types";
 
 interface AuthCtx {
@@ -25,14 +25,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setLoading(false);
       return;
     }
-    try {
-      setUser(await api.get<User>("/api/auth/me"));
-    } catch {
-      tokenStore.clear();
-      setUser(null);
-    } finally {
-      setLoading(false);
+    // Only an auth rejection (401/403) means the token is bad. Network errors and 5xx (e.g. a
+    // serverless cold start) are transient: retry, and never throw away a valid session for them.
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        setUser(await api.get<User>("/api/auth/me"));
+        break;
+      } catch (err) {
+        const status = err instanceof ApiError ? err.status : 0;
+        if (status === 401 || status === 403) {
+          tokenStore.clear();
+          setUser(null);
+          break;
+        }
+        if (attempt === 2) setUser(null);
+        else await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
+      }
     }
+    setLoading(false);
   }, []);
 
   useEffect(() => {
