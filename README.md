@@ -65,6 +65,8 @@ The app reads one variable, `DATABASE_URL`. If it's empty, the app falls back to
 
 `backend/.env` and the root `Supabase.txt` are git-ignored, so credentials never get committed.
 
+**Frontend Supabase client (optional).** The Next.js app also has `@supabase/ssr` helpers in `frontend/utils/supabase/` (`client.ts` for the browser, `server.ts` for Server Components) and a `middleware.ts` that refreshes the Supabase Auth cookie on each request. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in `frontend/.env.local`. If they're unset, the middleware does nothing. The marketplace still reads all of its data through the FastAPI API. Because `schema.sql` enables RLS with no policies, the publishable key can't read those tables directly; to expose a table to it, add a `select` policy.
+
 ---
 
 ## Project structure
