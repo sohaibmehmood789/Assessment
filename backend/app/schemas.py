@@ -1,10 +1,19 @@
 """Pydantic request/response schemas - this is where input validation lives."""
-from datetime import date, datetime
-from typing import Literal
+from datetime import UTC, date, datetime
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
 
 from .models import CommissionStatus, OrderStatus, PaymentStatus, Role, SettlementStatus, VendorStatus
+
+
+def _as_utc(d: datetime) -> datetime:
+    # SQLite drops tzinfo; values are always stored in UTC, so re-attach it before
+    # serialising (otherwise browsers would parse them as local time).
+    return d.replace(tzinfo=UTC) if d.tzinfo is None else d
+
+
+UTCDatetime = Annotated[datetime, AfterValidator(_as_utc)]
 
 
 class ORM(BaseModel):
@@ -47,7 +56,7 @@ class UserOut(ORM):
     email: str
     full_name: str
     role: Role
-    created_at: datetime
+    created_at: UTCDatetime
     vendor: VendorBrief | None = None
 
 
@@ -118,8 +127,8 @@ class ProductOut(ORM):
     stock: int = 0
     category: CategoryOut | None
     vendor: VendorBrief
-    created_at: datetime
-    updated_at: datetime
+    created_at: UTCDatetime
+    updated_at: UTCDatetime
 
 
 class Page(BaseModel):
@@ -172,8 +181,8 @@ class VendorOrderOut(ORM):
     commission_amount: float
     vendor_payout: float
     items: list[OrderItemOut]
-    created_at: datetime
-    updated_at: datetime
+    created_at: UTCDatetime
+    updated_at: UTCDatetime
 
 
 class PaymentOut(ORM):
@@ -196,7 +205,7 @@ class OrderOut(ORM):
     shipping_phone: str
     shipping_address: str
     payment_method: str
-    created_at: datetime
+    created_at: UTCDatetime
     vendor_orders: list[VendorOrderOut]
     payments: list[PaymentOut]
 
@@ -226,8 +235,8 @@ class VendorOut(ORM):
     status: VendorStatus
     rejection_reason: str | None
     commission_rate: float
-    approved_at: datetime | None
-    created_at: datetime
+    approved_at: UTCDatetime | None
+    created_at: UTCDatetime
     owner_email: str | None = None
     owner_name: str | None = None
     product_count: int = 0
@@ -250,7 +259,7 @@ class CommissionOut(ORM):
     amount: float
     status: CommissionStatus
     settlement_id: int | None
-    created_at: datetime
+    created_at: UTCDatetime
 
 
 class SettlementRunIn(BaseModel):
@@ -276,8 +285,8 @@ class SettlementOut(ORM):
     net_payout: float
     status: SettlementStatus
     reference: str | None
-    created_at: datetime
-    paid_at: datetime | None
+    created_at: UTCDatetime
+    paid_at: UTCDatetime | None
 
 
 class MarkPaidIn(BaseModel):
@@ -312,7 +321,7 @@ class PlatformPriceOut(BaseModel):
     discount_pct: float | None
     in_stock: bool
     delivery_eta_minutes: int | None
-    scraped_at: datetime
+    scraped_at: UTCDatetime
     is_lowest: bool = False
 
 
@@ -328,7 +337,7 @@ class CompareProductOut(BaseModel):
     lowest_platform: str | None
     highest_price: float | None
     savings: float | None  # highest - lowest among in-stock offers
-    last_updated: datetime | None
+    last_updated: UTCDatetime | None
 
 
 class CompareSearchOut(BaseModel):
@@ -342,7 +351,7 @@ class PricePoint(BaseModel):
     platform: str
     price: float
     in_stock: bool
-    scraped_at: datetime
+    scraped_at: UTCDatetime
 
 
 class CompareDetailOut(CompareProductOut):
@@ -382,5 +391,5 @@ class ScrapeRunOut(ORM):
     items_found: int
     items_matched: int
     error: str | None
-    started_at: datetime
-    finished_at: datetime | None
+    started_at: UTCDatetime
+    finished_at: UTCDatetime | None
