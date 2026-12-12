@@ -7,6 +7,7 @@ Drives a real browser through every role and checks every internal link.
     API_URL=https://backend-pied-three-57.vercel.app \
     python e2e/smoke_test.py
 
+Add HEADED=1 to watch it in a visible browser (SLOW_MO=ms sets the pace).
 Defaults to the local dev servers (localhost:3000 / localhost:8000).
 Screenshots of any failing step land in e2e/artifacts/.
 """
@@ -388,7 +389,9 @@ def main() -> int:
     api_health()
     api_compare()
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        headed = bool(os.environ.get("HEADED"))
+        # HEADED=1 opens a visible browser, slowed down so a person can follow along.
+        browser = p.chromium.launch(headless=not headed, slow_mo=int(os.environ.get("SLOW_MO", "350")) if headed else 0)
         pub = new_page(browser, "public")
         home(pub)
         compare_search(pub)
