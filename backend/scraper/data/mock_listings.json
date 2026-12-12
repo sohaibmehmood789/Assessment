@@ -1,0 +1,38 @@
+{
+  "_comment": "Snapshot-style fixture shaped like real listings: titles deliberately differ per platform so the matcher has work to do. Blinkit/Zepto prices for the first five products are the assessment's sample data.",
+  "blinkit": [
+    {"id": "bk-1001", "title": "Amul Taaza Toned Milk (500 ml)", "price": 34, "mrp": 34, "eta": 9, "category": "Dairy"},
+    {"id": "bk-1002", "title": "Tata Salt Vacuum Evaporated Iodised Salt (1 kg)", "price": 28, "mrp": 30, "eta": 9, "category": "Staples"},
+    {"id": "bk-1003", "title": "Aashirvaad Shudh Chakki Atta (5 kg)", "price": 265, "mrp": 310, "eta": 9, "category": "Staples"},
+    {"id": "bk-1004", "title": "Fortune Sunlite Refined Sunflower Oil (1 l)", "price": 145, "mrp": 175, "eta": 9, "category": "Staples"},
+    {"id": "bk-1005", "title": "Maggi 2-Minute Masala Instant Noodles (70 g)", "price": 14, "mrp": 15, "eta": 9, "category": "Snacks"},
+    {"id": "bk-1006", "title": "Amul Gold Full Cream Milk (500 ml)", "price": 35, "mrp": 35, "eta": 9, "category": "Dairy"},
+    {"id": "bk-1007", "title": "Amul Salted Butter (100 g)", "price": 58, "mrp": 60, "eta": 9, "category": "Dairy"},
+    {"id": "bk-1008", "title": "Britannia 100% Whole Wheat Bread (450 g)", "price": 55, "mrp": 60, "eta": 9, "category": "Bakery"},
+    {"id": "bk-1009", "title": "Coca-Cola Soft Drink (750 ml)", "price": 40, "mrp": 45, "eta": 9, "category": "Beverages", "in_stock": false},
+    {"id": "bk-1010", "title": "Maggi 2-Minute Masala Noodles (4 x 70 g)", "price": 56, "mrp": 60, "eta": 9, "category": "Snacks"}
+  ],
+  "zepto": [
+    {"id": "zp-a1", "title": "Amul Taaza Toned Fresh Milk 500ml Pouch", "price": 32, "mrp": 34, "eta": 11, "category": "Dairy"},
+    {"id": "zp-a2", "title": "Tata Salt Iodized Salt 1 Kg", "price": 26, "mrp": 30, "eta": 11, "category": "Staples"},
+    {"id": "zp-a3", "title": "Aashirvaad Shudh Chakki Whole Wheat Atta 5 Kg", "price": 259, "mrp": 310, "eta": 11, "category": "Staples"},
+    {"id": "zp-a4", "title": "Fortune Sunlite Refined Sunflower Oil 1 Ltr Pouch", "price": 149, "mrp": 175, "eta": 11, "category": "Staples"},
+    {"id": "zp-a5", "title": "Maggi Masala 2 Minute Instant Noodles 70g", "price": 15, "mrp": 15, "eta": 11, "category": "Snacks"},
+    {"id": "zp-a6", "title": "Amul Gold Full Cream Fresh Milk 500 ml", "price": 34, "mrp": 35, "eta": 11, "category": "Dairy"},
+    {"id": "zp-a7", "title": "Amul Butter Salted 100g", "price": 57, "mrp": 60, "eta": 11, "category": "Dairy", "in_stock": false},
+    {"id": "zp-a8", "title": "Coca Cola Soft Drink Bottle 750 ml", "price": 38, "mrp": 45, "eta": 11, "category": "Beverages"}
+  ],
+  "instamart": [
+    {"id": "im-71", "title": "Amul Taaza Toned Milk 500 ml", "price": 33, "mrp": 34, "eta": 15, "category": "Dairy"},
+    {"id": "im-72", "title": "Tata Salt - Iodised, 1 kg", "price": 27, "mrp": 30, "eta": 15, "category": "Staples"},
+    {"id": "im-73", "title": "Aashirvaad Atta - Shudh Chakki, 5 kg", "price": 262, "mrp": 310, "eta": 15, "category": "Staples"},
+    {"id": "im-75", "title": "Maggi Masala Instant Noodles 70 g", "price": 14, "mrp": 15, "eta": 15, "category": "Snacks"},
+    {"id": "im-78", "title": "Britannia Whole Wheat Bread 450 g", "price": 50, "mrp": 60, "eta": 15, "category": "Bakery"}
+  ],
+  "bigbasket": [
+    {"id": "bb-901", "title": "Tata Salt Vacuum Evaporated Iodised, 1 kg Pouch", "price": 28, "mrp": 30, "eta": 20, "category": "Staples"},
+    {"id": "bb-902", "title": "Fortune Sunlite Refined Sunflower Oil, 1 L Pouch", "price": 142, "mrp": 175, "eta": 20, "category": "Staples"},
+    {"id": "bb-903", "title": "Amul Butter - Salted, 100 g", "price": 60, "mrp": 60, "eta": 20, "category": "Dairy"},
+    {"id": "bb-904", "title": "Aashirvaad Shudh Chakki Atta, 5 kg", "price": 268, "mrp": 310, "eta": 20, "category": "Staples", "in_stock": false}
+  ]
+}
